@@ -23,9 +23,9 @@
     "@honeymelon/contracts": "*",
     "@honeymelon/core": "*",
     "@honeymelon/ui": "*",
-    "i18next": "26.7.2",
-    "react-i18next": "17.1.13",
-    "lucide-react": "1.69.0"
+    "i18next": "27.2.10",
+    "react-i18next": "18.0.3",
+    "lucide-react": "1.83.0"
   },
   "peerDependencies": {
     "react": "19.3.1",
