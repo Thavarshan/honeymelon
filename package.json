@@ -1,0 +1,53 @@
+{
+  "name": "honeymelon",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Honeymelon monorepo: Tauri desktop app, marketing website, docs, and shared packages",
+  "license": "GPL-3.0-or-later",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev --filter=@honeymelon/desktop --filter=@honeymelon/web",
+    "dev:desktop": "npm run dev --workspace=@honeymelon/desktop",
+    "dev:web": "npm run dev --workspace=@honeymelon/web",
+    "dev:docs": "npm run dev --workspace=@honeymelon/docs",
+    "build": "turbo run build",
+    "build:desktop": "npm run build --workspace=@honeymelon/desktop",
+    "build:web": "npm run build --workspace=@honeymelon/web",
+    "build:docs": "npm run build --workspace=@honeymelon/docs",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage",
+    "clean": "turbo run clean",
+    "tauri:dev": "npm run tauri:dev --workspace=@honeymelon/desktop",
+    "tauri:build": "npm run tauri:build --workspace=@honeymelon/desktop",
+    "rust:check": "npm run rust:check --workspace=@honeymelon/desktop",
+    "rust:test": "npm run rust:test --workspace=@honeymelon/desktop",
+    "rust:fmt": "npm run rust:fmt --workspace=@honeymelon/desktop",
+    "rust:lint": "npm run rust:lint --workspace=@honeymelon/desktop",
+    "download-ffmpeg": "npm run download-ffmpeg --workspace=@honeymelon/desktop",
+    "generate-test-media": "npm run generate-test-media --workspace=@honeymelon/desktop",
+    "prepare": "husky",
+    "commitlint": "commitlint --edit",
+    "lint-staged": "lint-staged"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "turbo": "^2.11.14",
+    "typescript": "~5.9.3"
+  },
+  "overrides": {
+    "@conventional-changelog/git-client": "^2.5.1",
+    "@semantic-release/npm": "^13.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "packageManager": "npm@11.20.0"
+}

@@ -1,0 +1,80 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.orig
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Environment files (keep examples)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.cache/
+.temp/
+.tmp/
+.tmp-*
+.nyc_output/
+coverage/
+.vite/
+.eslintcache
+.turbo/
+.vercel/
+.netlify/
+
+# Test outputs
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Generated FFmpeg test corpus (created by scripts/generate-test-media.sh)
+apps/desktop/test-media/normal/
+apps/desktop/test-media/edge-cases/
+apps/desktop/test-media/known-bad/
+
+# Rust / Tauri
+target/
+apps/desktop/src-tauri/target/
+apps/desktop/src-tauri/gen/schemas/
+apps/desktop/src-tauri/.cargo-ok
+apps/desktop/src-tauri/.fingerprint/
+apps/desktop/src-tauri/.rustc_info.json
+apps/desktop/src-tauri/.tauri-build/
+apps/desktop/src-tauri/tauri.conf.json.backup
+
+# Packaged desktop artifacts
+*.app
+*.dmg
+*.msi
+*.exe
+*.deb
+*.rpm
+*.AppImage
+*.snap
+
+# VitePress
+apps/docs/.vitepress/dist/
+apps/docs/.vitepress/cache/
+
+# Misc tooling
+*.pid
+*.seed
+*.tgz
+*.tsbuildinfo
+*.map
