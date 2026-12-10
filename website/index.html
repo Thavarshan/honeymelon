@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free and open source macOS media converter for Apple Silicon. Convert video, audio, and images with remux-first intelligence. GPLv3 licensed. Privacy-first, fully offline, no telemetry." />
+    <title>Honeymelon – Smart Media Converter for macOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- GoatCounter Analytics — free for open source, no cookies, no tracking -->
+    <script data-goatcounter="https://honeymelon.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+    <!-- SPA redirect handler for GitHub Pages 404 routing -->
+    <script>
+      (function() {
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          history.replaceState(null, null, redirect);
+        }
+      })();
+    </script>
+  </head>
+  <body class="font-sans antialiased">
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

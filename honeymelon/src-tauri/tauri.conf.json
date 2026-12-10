@@ -1,0 +1,116 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Honeymelon",
+  "version": "2.0.0",
+  "identifier": "com.honeymelon.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "Honeymelon",
+        "label": "main",
+        "width": 700,
+        "height": 700,
+        "minWidth": 700,
+        "minHeight": 700,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": true,
+        "closable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "alwaysOnTop": false,
+        "contentProtected": false,
+        "skipTaskbar": false,
+        "center": true,
+        "focus": true,
+        "transparent": false,
+        "visible": true,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "acceptFirstMouse": true,
+        "tabbingIdentifier": null,
+        "dragDropEnabled": true,
+        "devtools": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "dangerousDisableAssetCspModification": false,
+      "freezePrototype": true,
+      "capabilities": ["default"],
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$RESOURCE/**"]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg"],
+    "icon": [
+      "./assets/icons/32x32.png",
+      "./assets/icons/128x128.png",
+      "./assets/icons/128x128@2x.png",
+      "./assets/icons/icon.icns",
+      "./assets/icons/icon.ico"
+    ],
+    "resources": ["bin/ffmpeg", "bin/ffprobe"],
+    "category": "public.app-category.productivity",
+    "copyright": "Copyright © 2025-2026 Jerome Thayananthajothy. Licensed under GPL-3.0-or-later.",
+    "shortDescription": "Media converter with remux-first FFmpeg workflow for Apple Silicon",
+    "longDescription": "Free and open-source media converter for macOS Apple Silicon with intelligent remux-first FFmpeg workflow. Supports H.264, HEVC, VP9, AV1, and more. Optimized for M1, M2, M3, and M4 chips.",
+    "macOS": {
+      "minimumSystemVersion": "13.0",
+      "frameworks": [],
+      "exceptionDomain": "",
+      "signingIdentity": "-",
+      "providerShortName": null,
+      "entitlements": "entitlements.plist",
+      "hardenedRuntime": true,
+      "infoPlist": "Info.plist",
+      "dmg": {
+        "background": "./assets/dmg-background.png",
+        "appPosition": {
+          "x": 180,
+          "y": 200
+        },
+        "applicationFolderPosition": {
+          "x": 480,
+          "y": 200
+        },
+        "windowSize": {
+          "width": 660,
+          "height": 400
+        }
+      }
+    },
+    "fileAssociations": [
+      {
+        "ext": ["mp4", "m4v", "mov", "mkv", "webm", "avi"],
+        "name": "Video File",
+        "role": "Editor",
+        "mimeType": "video/*"
+      },
+      {
+        "ext": ["mp3", "m4a", "aac", "flac", "wav", "ogg", "opus"],
+        "name": "Audio File",
+        "role": "Editor",
+        "mimeType": "audio/*"
+      },
+      {
+        "ext": ["png", "jpg", "jpeg", "gif", "webp"],
+        "name": "Image File",
+        "role": "Editor",
+        "mimeType": "image/*"
+      }
+    ]
+  },
+  "plugins": {}
+}
