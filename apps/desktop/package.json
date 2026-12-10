@@ -34,7 +34,7 @@
     "generate-test-media": "bash scripts/generate-test-media.sh",
     "postinstall": "HONEYMELON_SKIP_FFMPEG_IF_PRESENT=1 node scripts/download-ffmpeg.js || echo 'FFmpeg download skipped (optional)'",
     "lint": "npm run lint:js && npm run lint:md",
-    "lint:md": "markdownlint --config .markdownlint.json '**/*.md'",
+    "lint:md": "markdownlint --config ../docs/.markdownlint.json --ignore node_modules --ignore dist --ignore public --ignore src-tauri/target --ignore .vite --ignore .docs '**/*.md'",
     "format:md": "prettier --write \"**/*.md\" --ignore-path ../../.prettierignore",
     "lint:js": "eslint . --ext .js,.ts,.vue,.mjs,.cjs",
     "lint:js:fix": "eslint . --ext .js,.ts,.vue,.mjs,.cjs --fix",

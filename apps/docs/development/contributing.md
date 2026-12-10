@@ -434,7 +434,7 @@ Closes #123
 
 ### Adding a New Codec
 
-1. Update [src/lib/container-rules.ts](../../src/lib/container-rules.ts)
+1. Update [packages/core/src/container-rules.ts](../../../packages/core/src/container-rules.ts)
 2. Add codec compatibility rules
 3. Update capability detection if needed
 4. Add tests

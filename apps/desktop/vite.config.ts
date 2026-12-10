@@ -42,7 +42,6 @@ export default defineConfig(async () => ({
           'ui-components': [
             '@/components/ui/button',
             '@/components/ui/badge',
-            '@/components/ui/card',
             '@/components/ui/progress',
             '@/components/ui/scroll-area',
           ],

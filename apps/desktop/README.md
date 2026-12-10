@@ -192,7 +192,7 @@ Honeymelon uses a three-stage conversion pipeline that intelligently decides bet
 - **Quality Tiers**: Fast (remux-priority), Balanced (moderate bitrate), High (low CRF/high bitrate)
 - **Special Handling**: GIF palette generation, color metadata copying, subtitle format conversion
 
-**Implementation**: [ffmpeg-plan.ts](src/lib/ffmpeg-plan.ts) + [container-rules.ts](src/lib/container-rules.ts) + [presets.ts](src/lib/presets.ts) (420 lines)
+**Implementation**: [ffmpeg-plan.ts](../../packages/core/src/ffmpeg-plan.ts) + [container-rules.ts](../../packages/core/src/container-rules.ts) + [presets.ts](../../packages/core/src/presets.ts) (420 lines)
 
 **Decision Matrix**:
 

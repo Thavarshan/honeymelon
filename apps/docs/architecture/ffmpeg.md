@@ -140,7 +140,7 @@ match result {
 
 ### Command Construction
 
-**Location**: `src/lib/ffmpeg-plan.ts` and `src/lib/builders/ffmpeg-args-builder.ts`
+**Location**: `packages/core/src/ffmpeg-plan.ts` and `packages/core/src/builders/ffmpeg-args-builder.ts`
 
 `planJob()` returns a `PlannerDecision` with `ffmpegArgs` built by `FFmpegArgsBuilder`. The args include the input, stream maps, codec selections, container muxer, and `-progress pipe:2 -nostats` for progress reporting.
 
@@ -219,7 +219,7 @@ FFmpeg supports hardware encoding via VideoToolbox, most commonly for H.264:
 
 ### Automatic Selection
 
-**Location**: `src/lib/strategies/encoder-strategy.ts`
+**Location**: `packages/core/src/strategies/encoder-strategy.ts`
 
 Encoder selection prefers hardware encoders (VideoToolbox/QSV/NVENC) when available in the detected capabilities, then falls back to software encoders.
 

@@ -40,9 +40,9 @@ The application follows a three-stage conversion pipeline implemented across fro
    - Invokes `ffprobe` via Tauri command to extract media metadata
    - Returns `ProbeSummary` with codecs, duration, resolution, color metadata, subtitle types
 
-2. **Plan** ([src/lib/ffmpeg-plan.ts](src/lib/ffmpeg-plan.ts))
+2. **Plan** ([packages/core/src/ffmpeg-plan.ts](../../../packages/core/src/ffmpeg-plan.ts))
    - Pure TypeScript planning engine that decides copy vs. transcode
-   - Evaluates container rules ([src/lib/container-rules.ts](src/lib/container-rules.ts)) and encoder capabilities
+   - Evaluates container rules ([packages/core/src/container-rules.ts](../../../packages/core/src/container-rules.ts)) and encoder capabilities
    - Returns `PlannerDecision` with FFmpeg arguments, remux flag, warnings
    - Key decision logic:
      - If source codec matches preset codec > copy
@@ -149,9 +149,9 @@ Exposed commands:
 
 ### Adding New Presets
 
-1. Define preset object in [src/lib/presets.ts](src/lib/presets.ts) with container, codecs, tiers
-2. Add container rules to [src/lib/container-rules.ts](src/lib/container-rules.ts) if new container
-3. Update encoder mappings in [src/lib/ffmpeg-plan.ts](src/lib/ffmpeg-plan.ts) (`VIDEO_ENCODERS`, `AUDIO_ENCODERS`)
+1. Define preset object in [packages/core/src/presets.ts](../../../packages/core/src/presets.ts) with container, codecs, tiers
+2. Add container rules to [packages/core/src/container-rules.ts](../../../packages/core/src/container-rules.ts) if new container
+3. Update encoder mappings in [packages/core/src/ffmpeg-plan.ts](../../../packages/core/src/ffmpeg-plan.ts) (`VIDEO_ENCODERS`, `AUDIO_ENCODERS`)
 4. Test with various inputs to validate copy vs. transcode logic
 
 ### Testing Strategy

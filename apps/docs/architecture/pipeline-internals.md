@@ -49,12 +49,12 @@ Honeymelon converts media files through a three-stage pipeline:
 
 **Implementation:**
 
-- **TypeScript:** `src/lib/ffmpeg-plan.ts` > `planJob()` function
+- **TypeScript:** `packages/core/src/ffmpeg-plan.ts` > `planJob()` function
 - **Planners:**
-  - `src/lib/planners/video-planner.ts` — decides copy vs transcode for video
-  - `src/lib/planners/audio-planner.ts` — decides copy vs transcode for audio
-  - `src/lib/planners/subtitle-planner.ts` — subtitle handling strategy
-- **Args builder:** `src/lib/builders/ffmpeg-args-builder.ts` > `FFmpegArgsBuilder` class
+  - `packages/core/src/planners/video-planner.ts` — decides copy vs transcode for video
+  - `packages/core/src/planners/audio-planner.ts` — decides copy vs transcode for audio
+  - `packages/core/src/planners/subtitle-planner.ts` — subtitle handling strategy
+- **Args builder:** `packages/core/src/builders/ffmpeg-args-builder.ts` > `FFmpegArgsBuilder` class
 
 **Process:**
 
@@ -236,20 +236,20 @@ FFmpeg arguments are built entirely in TypeScript (`FFmpegArgsBuilder`) as a `st
 
 ## Key Files Reference
 
-| Component            | File                                            |
-| -------------------- | ----------------------------------------------- |
-| FFprobe execution    | `src-tauri/src/ffmpeg_probe.rs`                 |
-| Binary resolution    | `src-tauri/src/binary_resolver.rs`              |
-| Capability detection | `src-tauri/src/ffmpeg_capabilities.rs`          |
-| Job planning         | `src/lib/ffmpeg-plan.ts`                        |
-| Args builder         | `src/lib/builders/ffmpeg-args-builder.ts`       |
-| Job orchestration    | `src/composables/use-job-orchestrator.ts`       |
-| Runner client        | `src/composables/orchestrator/runner-client.ts` |
-| Tauri commands       | `src-tauri/src/commands/jobs.rs`                |
-| Job coordinator      | `src-tauri/src/runner/coordinator.rs`           |
-| Process spawner      | `src-tauri/src/runner/process_spawner.rs`       |
-| Progress monitor     | `src-tauri/src/runner/progress_monitor.rs`      |
-| Output manager       | `src-tauri/src/runner/output_manager.rs`        |
-| Job state types      | `src/lib/types.ts`                              |
-| Job state store      | `src/stores/job-state.ts`                       |
-| Error handler        | `src/lib/error-handler.ts`                      |
+| Component            | File                                                |
+| -------------------- | --------------------------------------------------- |
+| FFprobe execution    | `src-tauri/src/ffmpeg_probe.rs`                     |
+| Binary resolution    | `src-tauri/src/binary_resolver.rs`                  |
+| Capability detection | `src-tauri/src/ffmpeg_capabilities.rs`              |
+| Job planning         | `packages/core/src/ffmpeg-plan.ts`                  |
+| Args builder         | `packages/core/src/builders/ffmpeg-args-builder.ts` |
+| Job orchestration    | `src/composables/use-job-orchestrator.ts`           |
+| Runner client        | `src/composables/orchestrator/runner-client.ts`     |
+| Tauri commands       | `src-tauri/src/commands/jobs.rs`                    |
+| Job coordinator      | `src-tauri/src/runner/coordinator.rs`               |
+| Process spawner      | `src-tauri/src/runner/process_spawner.rs`           |
+| Progress monitor     | `src-tauri/src/runner/progress_monitor.rs`          |
+| Output manager       | `src-tauri/src/runner/output_manager.rs`            |
+| Job state types      | `src/lib/types.ts`                                  |
+| Job state store      | `src/stores/job-state.ts`                           |
+| Error handler        | `src/lib/error-handler.ts`                          |
