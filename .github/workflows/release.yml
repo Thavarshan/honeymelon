@@ -1,65 +1,178 @@
-name: Release
+name: Release Build
+
 on:
-  push:
-    tags: ['v*']
+  release:
+    types: [published]
+
 permissions:
-  contents: read
-  security-events: write
-concurrency:
-  group: release-${{ github.ref }}
-  cancel-in-progress: false
+  contents: write
+
+env:
+  NODE_VERSION: '22'
+  RUST_TARGET: aarch64-apple-darwin
+
 jobs:
-  validate-tag:
-    runs-on: ubuntu-24.04
-    outputs:
-      signing: ${{ steps.policy.outputs.signing }}
+  build-and-upload:
+    name: Build and Upload Artifacts
+    runs-on: macos-14
+    env:
+      HAS_DEV_ID: ${{ secrets.APPLE_SIGNING_IDENTITY != '' }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
-      - name: Match tag to desktop version
-        id: policy
-        run: node scripts/validate-tag.mjs
-  verify:
-    needs: validate-tag
-    uses: ./.github/workflows/verify.yml
-    with:
-      signing: ${{ fromJSON(needs.validate-tag.outputs.signing) }}
-    secrets: inherit
-  publish:
-    needs: verify
-    environment: release
-    timeout-minutes: 15
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          node-version-file: .nvmrc
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+          targets: ${{ env.RUST_TARGET }}
+      - uses: Swatinem/rust-cache@v2
         with:
-          path: artifacts
-          pattern: 'honeymelon-{darwin,linux,win32}-*'
-      - run: node scripts/prepare-release.mjs
-      - name: Publish verified distributables
+          workspaces: apps/desktop/src-tauri
+
+      - name: Import Apple Developer certificate
+        if: env.HAS_DEV_ID == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
         run: |
-          draft_state=$(gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft 2>/dev/null || true)
-          if [[ -n "$draft_state" && "$draft_state" != "true" ]]; then
-            echo "Refusing to replace a published release"
+          set -euo pipefail
+
+          if [ -z "${APPLE_CERTIFICATE:-}" ] || [ -z "${APPLE_CERTIFICATE_PASSWORD:-}" ] || [ -z "${KEYCHAIN_PASSWORD:-}" ]; then
+            echo "::error::APPLE_CERTIFICATE / APPLE_CERTIFICATE_PASSWORD / KEYCHAIN_PASSWORD not configured"
             exit 1
           fi
-          if [[ -z "$draft_state" ]]; then
-            gh release create "$RELEASE_TAG" --draft --verify-tag --generate-notes
-          fi
-          gh release upload "$RELEASE_TAG" release-assets/* --clobber
-          if [[ "$RELEASE_TAG" == *-* ]]; then
-            gh release edit "$RELEASE_TAG" --draft=false --prerelease
+
+          echo "$APPLE_CERTIFICATE" | base64 --decode > certificate.p12
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" build.keychain
+          security set-keychain-settings -t 3600 -u build.keychain
+
+          security import certificate.p12 \
+            -k build.keychain \
+            -P "$APPLE_CERTIFICATE_PASSWORD" \
+            -T /usr/bin/codesign \
+            -T /usr/bin/security
+
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" build.keychain
+
+          echo "[OK] Developer ID certificate imported into CI keychain"
+          security find-identity -v -p codesigning build.keychain || true
+
+          # Clean up certificate file for security
+          rm -f certificate.p12
+
+      - run: npm ci
+
+      - name: Setup FFmpeg binaries
+        run: |
+          npm run download-ffmpeg --workspace=@honeymelon/desktop
+          ls -lh apps/desktop/src-tauri/bin/
+          file apps/desktop/src-tauri/bin/ffmpeg apps/desktop/src-tauri/bin/ffprobe
+          apps/desktop/src-tauri/bin/ffmpeg -version | head -1 || { echo "::error::ffmpeg not working"; exit 1; }
+          apps/desktop/src-tauri/bin/ffprobe -version | head -1 || { echo "::error::ffprobe not working"; exit 1; }
+          echo "[OK] FFmpeg binaries ready for build"
+
+      - name: Sign FFmpeg binaries (ad-hoc)
+        if: env.HAS_DEV_ID == 'false'
+        run: |
+          echo "Signing FFmpeg binaries with ad-hoc signature..."
+          codesign --force -s - apps/desktop/src-tauri/bin/ffmpeg
+          codesign --force -s - apps/desktop/src-tauri/bin/ffprobe
+
+          # Verify signatures applied
+          codesign --verify apps/desktop/src-tauri/bin/ffmpeg
+          codesign --verify apps/desktop/src-tauri/bin/ffprobe
+          echo "[OK] Ad-hoc signatures applied and verified"
+
+      - name: Sign FFmpeg binaries (Developer ID)
+        if: env.HAS_DEV_ID == 'true'
+        run: |
+          for bin in ffmpeg ffprobe; do
+            codesign --sign "${{ secrets.APPLE_SIGNING_IDENTITY }}" \
+                     --force --options runtime \
+                     --entitlements apps/desktop/src-tauri/entitlements.plist \
+                     --timestamp --verbose \
+                     "apps/desktop/src-tauri/bin/$bin"
+            codesign --verify --deep --strict --verbose=2 "apps/desktop/src-tauri/bin/$bin"
+          done
+
+      - name: Build application
+        run: |
+          set -euo pipefail
+
+          if [ -n "${{ secrets.APPLE_ID }}" ] && [ -n "${{ secrets.APPLE_PASSWORD }}" ] && \
+             [ -n "${{ secrets.APPLE_TEAM_ID }}" ] && [ -n "${{ secrets.APPLE_SIGNING_IDENTITY }}" ]; then
+            export APPLE_ID="${{ secrets.APPLE_ID }}"
+            export APPLE_PASSWORD="${{ secrets.APPLE_PASSWORD }}"
+            export APPLE_TEAM_ID="${{ secrets.APPLE_TEAM_ID }}"
+            export APPLE_SIGNING_IDENTITY="${{ secrets.APPLE_SIGNING_IDENTITY }}"
           else
-            gh release edit "$RELEASE_TAG" --draft=false --prerelease=false --latest
+            export TAURI_SKIP_SIGNING=1 TAURI_SKIP_NOTARIZE=1
           fi
+
+          npm run tauri:build --workspace=@honeymelon/desktop
+
+      - name: Stage release artifacts
+        run: |
+          BUNDLE_DIR="$(find apps/desktop/src-tauri/target -type d -path '*/release/bundle' -print -quit || echo apps/desktop/src-tauri/target/release/bundle)"
+          STAGING_DIR="$BUNDLE_DIR/release-artifacts"
+          mkdir -p "$STAGING_DIR"
+
+          [ -d "$BUNDLE_DIR" ] && {
+            [ -d "$BUNDLE_DIR/dmg" ] && cp "$BUNDLE_DIR/dmg"/*.dmg "$STAGING_DIR/" 2>/dev/null || true
+            [ -d "$BUNDLE_DIR/macos" ] && (cd "$BUNDLE_DIR/macos" && zip -r ../release-artifacts/Honeymelon-macOS-aarch64.app.zip Honeymelon.app) || true
+            ls "$BUNDLE_DIR"/*.zip >/dev/null 2>&1 && cp "$BUNDLE_DIR"/*.zip "$STAGING_DIR/" 2>/dev/null || true
+          }
+
+          # Validate artifacts exist
+          if [ -z "$(ls -A "$STAGING_DIR" 2>/dev/null)" ]; then
+            echo "::error::No artifacts found to stage"
+            exit 1
+          fi
+
+          ls -lh "$STAGING_DIR"
+
+      - name: Verify bundle signatures
+        if: env.HAS_DEV_ID == 'true'
+        run: |
+          echo "Verifying signatures on built artifacts..."
+          BUNDLE_DIR="$(find apps/desktop/src-tauri/target -type d -path '*/release/bundle' -print -quit)"
+
+          if [ -d "$BUNDLE_DIR/macos/Honeymelon.app" ]; then
+            codesign --verify --deep --strict --verbose=2 "$BUNDLE_DIR/macos/Honeymelon.app"
+            echo "[OK] App bundle signature verified"
+          fi
+
+          if [ -f "$BUNDLE_DIR/dmg"/*.dmg ]; then
+            for dmg in "$BUNDLE_DIR/dmg"/*.dmg; do
+              codesign --verify --verbose=2 "$dmg"
+              echo "[OK] DMG signature verified: $(basename "$dmg")"
+            done
+          fi
+
+      - name: Generate checksums
+        run: |
+          cd apps/desktop/src-tauri/target/*/release/bundle/release-artifacts
+
+          echo "Generating checksums..."
+          find . -type f -print0 | sort -z | xargs -0 shasum -a 256 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          echo "[OK] Checksums generated"
+
+      - name: Attach artifacts to GitHub release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.event.release.tag_name }}
+          files: |
+            apps/desktop/src-tauri/target/**/release/bundle/release-artifacts/*
+          fail_on_unmatched_files: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}

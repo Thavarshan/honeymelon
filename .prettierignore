@@ -1,22 +1,50 @@
+# Dependencies & lockfiles
 node_modules
 package-lock.json
-**/dist
-**/.vite
-**/out
-**/.cache
-.turbo
+pnpm-lock.yaml
+yarn.lock
+*.lock
+
+# Build outputs
+dist
+dist-ssr
+build
+.output
+.nuxt
+.vite
 coverage
-assets
-CHANGELOG.md
+.turbo
+*.local
 
-**/test-results
-**/playwright-report
-**/.turbo
-**/coverage
+# Rust / Tauri
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/Cargo.lock
 
-.github/CODE_OF_CONDUCT.md
-.github/ISSUE_TEMPLATE/BUG_REPORT.md
-.github/ISSUE_TEMPLATE/FEATURE_REQUEST.md
+# IDE / OS
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
 
-**/.gallery
-**/.bundle
+# Logs
+*.log
+logs
+
+# Environment
+.env
+.env.*
+
+# Generated files
+*.min.js
+*.min.css
+
+# Web UI primitives (managed separately)
+apps/web/src/components/ui/
+
+# License files (preserve formatting)
+LICENSE
+LICENSE.*
+LICENSES/**

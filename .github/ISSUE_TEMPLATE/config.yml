@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Help, support and reporting guidance
-    url: https://github.com/Thavarshan/honeymelon/blob/main/.github/SUPPORT.md
-    about: Read the support guide before filing an issue.
+  - name: GitHub Discussions
+    url: https://github.com/honeymelon-app/honeymelon/discussions
+    about: Ask questions and discuss ideas with the community
+  - name: Documentation
+    url: https://github.com/honeymelon-app/honeymelon/blob/main/README.md
+    about: Read the project documentation

@@ -1,0 +1,22 @@
+{
+  "name": "@honeymelon/docs",
+  "version": "0.1.0",
+  "description": "Honeymelon API documentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --port 5174",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 5174",
+    "docs:dev": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview",
+    "lint": "npm run lint:md",
+    "lint:md": "markdownlint --config .markdownlint.json --ignore-path .markdownlintignore '**/*.md'",
+    "clean": "rm -rf .vitepress/dist .vitepress/cache"
+  },
+  "devDependencies": {
+    "markdownlint-cli": "^0.46.0",
+    "vitepress": "^2.0.0-alpha.12"
+  }
+}

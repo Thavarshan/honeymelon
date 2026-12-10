@@ -1,57 +1,106 @@
-# @honeymelon/web
+# Honeymelon 🍈 | Website
 
-Honeymelon Web: the shared converter UI running entirely in the browser over
-`@honeymelon/browser-engine`. React + Vite, built to static files for Cloudflare
-Workers Static Assets. No server code, account, upload or analytics.
+Marketing website for [Honeymelon](https://honeymelon.app) — the free and open source macOS media converter for Apple Silicon.
 
-User-facing limits and privacy: [docs/web](../../docs/web/README.md). Design
-decision: [ADR 0003](../../docs/architecture/0003-browser-media-engine.md).
+## Tech Stack
 
-## Structure
+- **Framework**: [Vue 3](https://vuejs.org/) with `<script setup>` SFCs
+- **Language**: [TypeScript](https://www.typescriptlang.org/) 5.9
+- **Build Tool**: [Vite](https://vite.dev/) 7
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) 4
+- **Router**: [Vue Router](https://router.vuejs.org/) 4
+- **UI Primitives**: [Reka UI](https://reka-ui.com/)
+- **Icons**: [Lucide Vue](https://lucide.dev/)
+- **Analytics**: [GoatCounter](https://www.goatcounter.com/) (privacy-friendly, no cookies)
 
-- `src/platform.ts`: the `ConverterPlatform` host. Creates the engine with a
-  bundled worker (`@honeymelon/browser-engine/worker?worker`) and device-aware
-  limits, requests single downloads, and creates bounded, incremental **Download
-  all** ZIP archives (stored, uncompressed) with `fflate`.
-- `src/App.tsx`: header, update prompt, footer, theme and language. Settings
-  persist in localStorage (`preferences.ts`, validated field by field); files
-  never do.
-- `src/WebToolbar.tsx`: **Download all** with progress/cancel, the memory
-  readout, explicit save confirmation, and a `beforeunload` guard while jobs run
-  or outputs are not confirmed as saved. Browser download clicks never count as
-  proof of disk persistence.
-- `src/WebCapabilityGuide.tsx`: accessible **Web vs Desktop** dialog that reads
-  actual discovered output formats and links to Desktop and the browser matrix
-  before files are selected.
-- `src/pwa.ts` + `sw/service-worker.js`: the build emits `/sw.js` with a
-  content-hashed version and an explicit precache of every built file. Updates
-  wait for the user's **Reload**.
-- `public/_headers`: CSP and isolation headers for the static host. The same CSP
-  is in `index.html` so local previews enforce it.
-- `scripts/verify-dist.mjs`: build gate for host limits, the JS budget, the
-  precache and forbidden network APIs.
-- `scripts/{deployment-policy,prepare-deployment,verify-deployment}.mjs`:
-  deployment admission (reused from the site), revision marker, live checks.
+## Project Structure
 
-## Commands
-
-From the repository root (Node.js 24.22.0, npm 12.2.0):
-
-```sh
-npm run build:packages
-npm run dev -w @honeymelon/web          # http://127.0.0.1:5173
-npm run build -w @honeymelon/web        # dist/ + verify-dist
-npm test -w @honeymelon/web             # vitest + script tests
-npm run test:web                        # Playwright, all engines
-bash scripts/ci/web-static-host.sh      # workerd host contract
-node packages/e2e/scripts/benchmark-web.mjs --engines chromium
-npm run icons -w @honeymelon/web        # regenerate PWA icons from assets/logo.svg
+```text
+web/
+├── index.html                  # Entry point + GoatCounter script
+├── public/                     # Static assets (favicon, images)
+├── src/
+│   ├── main.ts                 # App bootstrap
+│   ├── App.vue                 # Root component (layout + RouterView)
+│   ├── router.ts               # Routes: /, /privacy, /terms
+│   ├── style.css               # Tailwind imports + custom styles
+│   ├── assets/                 # Images and static resources
+│   ├── components/
+│   │   ├── marketing/          # Landing page sections + shared components
+│   │   │   ├── sections/       # Hero, Features, Download, FAQ, etc.
+│   │   │   ├── GitHubStarButton.vue
+│   │   │   ├── AnimatedSection.vue
+│   │   │   └── ContentSection.vue
+│   ├── composables/
+│   │   └── useGitHubRepo.ts    # GitHub API: stars, releases, download URL
+│   ├── layouts/
+│   │   └── MarketingLayout.vue # Header + footer shell
+│   ├── lib/
+│   │   ├── analytics.ts        # GoatCounter event tracking wrapper
+│   │   └── utils.ts            # cn() and shared utilities
+│   ├── pages/
+│   │   ├── HomePage.vue        # Landing page (all marketing sections)
+│   │   ├── PrivacyPage.vue     # Privacy policy
+│   │   └── TermsPage.vue       # Terms of use
+│   └── locales/                # (reserved for i18n)
+└── dist/                       # Build output
 ```
 
-The service worker registers only in production builds. To test PWA behaviour
-locally, run
-`npm run build -w @honeymelon/web && npm run preview -w @honeymelon/web` (port
-4174).
+## Getting Started
 
-Deployment:
-[docs/operations/web-deployment.md](../../docs/operations/web-deployment.md).
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Type-check and build for production
+npm run build
+
+# Preview production build locally
+npm run preview
+```
+
+## Scripts
+
+| Command             | Description                          |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | Start Vite dev server with HMR       |
+| `npm run build`     | Type-check with `vue-tsc` then build |
+| `npm run preview`   | Preview production build locally     |
+| `npm run lint`      | Lint with ESLint and auto-fix        |
+| `npm run format`    | Format with Prettier                 |
+| `npm run typecheck` | Run `vue-tsc` type checking          |
+
+## Analytics
+
+This site uses [GoatCounter](https://www.goatcounter.com/) for privacy-friendly analytics:
+
+- **No cookies**, no personal data collection
+- **GDPR/CCPA compliant** by default
+- Dashboard: [honeymelon.goatcounter.com](https://honeymelon.goatcounter.com)
+
+Custom events tracked:
+
+| Event            | Trigger                         |
+| ---------------- | ------------------------------- |
+| Page views       | Automatic (every navigation)    |
+| `Download`       | Click on download button        |
+| `Star on GitHub` | Click on any GitHub star button |
+| `Visit GitHub`   | Click "View on GitHub" CTA      |
+
+## Deployment
+
+The site is a static SPA. Build and deploy `dist/` to any static host:
+
+```bash
+npm run build
+# Deploy dist/ to Cloudflare Pages, Vercel, Netlify, GitHub Pages, etc.
+```
+
+For SPA routing (`/privacy`, `/terms`), configure your host to redirect all paths to `index.html`.
+
+## License
+
+This website is part of the [Honeymelon](https://github.com/honeymelon-app/honeymelon) project, released under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).

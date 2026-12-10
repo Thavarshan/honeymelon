@@ -1,0 +1,22 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPointStrategy": "expand",
+  "entryPoints": [
+    "src/lib",
+    "src/composables",
+    "src/stores",
+    "src/repositories",
+    "src/services",
+    "../../packages/types/src",
+    "../../packages/utils/src",
+    "../../packages/core/src",
+    "../../packages/api/src"
+  ],
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeInternal": true,
+  "excludeExternals": true,
+  "out": "reference/api/typescript",
+  "readme": "none",
+  "categorizeByGroup": true
+}

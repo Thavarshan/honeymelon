@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Main bundle",
+    "path": "dist/assets/index-*.js",
+    "limit": "800 KB"
+  },
+  {
+    "name": "Vendor bundle",
+    "path": "dist/assets/*vendor*.js",
+    "limit": "500 KB"
+  }
+]

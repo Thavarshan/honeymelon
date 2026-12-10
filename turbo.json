@@ -1,75 +1,48 @@
 {
-  "$schema": "https://turborepo.dev/schema.json",
-  "globalDependencies": [
-    "tsconfig.base.json",
-    "eslint.config.js",
-    "tsconfig.browser.json",
-    ".prettierrc.js",
-    ".prettierignore",
-    ".editorconfig"
-  ],
+  "$schema": "https://turbo.build/schema.json",
+  "ui": "stream",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [
-        "dist/**",
-        ".vite/**",
-        ".bundle/**",
-        ".next/**",
-        "!.next/cache/**",
-        "out/**"
-      ],
-      "env": ["HONEYMELON_SITE_URL", "HONEYMELON_WEB_URL"]
+      "outputs": ["dist/**", ".vitepress/dist/**"]
     },
-    "typecheck": {
-      "dependsOn": ["^build"],
-      "outputs": []
+    "dev": {
+      "cache": false,
+      "persistent": true
     },
     "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^typecheck"],
       "outputs": []
     },
     "test": {
       "dependsOn": ["^build"],
       "outputs": []
     },
-    "dev": {
-      "cache": false,
-      "persistent": true,
-      "dependsOn": ["^build"]
-    },
-    "package": {
-      "cache": false,
-      "dependsOn": ["^build"]
-    },
-    "make": {
-      "cache": false,
-      "dependsOn": ["^build"]
-    },
-    "test:matrix": {
-      "cache": false,
+    "test:coverage": {
       "dependsOn": ["^build"],
-      "outputs": []
+      "outputs": ["coverage/**"]
     },
-    "test:site": {
-      "cache": false,
-      "dependsOn": ["@honeymelon/site#build"],
-      "outputs": []
+    "clean": {
+      "cache": false
     },
-    "test:browser": {
-      "cache": false,
-      "dependsOn": ["^build"],
-      "outputs": []
+    "rust:check": {
+      "cache": false
     },
-    "test:web": {
-      "cache": false,
-      "dependsOn": ["^build", "@honeymelon/web#build"],
-      "outputs": []
+    "rust:test": {
+      "cache": false
+    },
+    "rust:fmt": {
+      "cache": false
+    },
+    "rust:lint": {
+      "cache": false
+    },
+    "rust:build": {
+      "cache": false
     }
-  },
-  "globalPassThroughEnv": [
-    "HONEYMELON_*",
-    "APPLE_*",
-    "WINDOWS_CERTIFICATE_*",
-    "ELECTRON_CACHE"
-  ]
+  }
 }

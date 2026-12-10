@@ -1,16 +1,9 @@
 {
-  "extends": "../../tsconfig.browser.json",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist",
-    "rootDir": "src",
-    "declaration": true,
-    "types": ["react", "react-dom"],
-    "baseUrl": ".",
-    "paths": {
-      "@honeymelon/ui/*": ["./src/*"]
-    },
-    "ignoreDeprecations": "6.0"
+    "noEmit": true,
+    "jsx": "preserve",
+    "types": []
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx"],
-  "exclude": ["src/**/*.test.tsx"]
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"]
 }

@@ -1,90 +1,119 @@
 # Security Policy
 
-## Supported versions
+## Reporting a Vulnerability
 
-Security fixes are made on the development branch as capacity allows.
+The Honeymelon project takes security vulnerabilities seriously. If you discover a security vulnerability, please report it responsibly.
 
-Stable desktop: v2.2.3. Desktop beta: v3.0.0-beta.1 (unsigned).
+### Do Not
 
-See the [published releases](https://github.com/Thavarshan/honeymelon/releases).
+- Do not open a public GitHub issue for a security vulnerability
+- Do not disclose the vulnerability publicly until a fix is available
+- Do not attempt to exploit the vulnerability beyond research necessary to confirm it
 
-## Reporting a vulnerability
+### Do
 
-**Never disclose security vulnerabilities in a public issue.**
+1. **Email the maintainers** at the project's security contact address
+2. **Include details** about the vulnerability:
+   - Description of the vulnerability
+   - Steps to reproduce (if applicable)
+   - Potential impact
+   - Suggested fix (if you have one)
+3. **Allow reasonable time** for response and remediation
 
-Report privately by email to **tjthavarshan@gmail.com**.
+### Contact
 
-Include the affected version, impact and minimal reproduction steps.
+Please report security vulnerabilities by emailing the project maintainers. You can identify current maintainers in the [CONTRIBUTING.md](../CONTRIBUTING.md) file.
 
-Do not send private media, passwords, tokens or other sensitive data.
+For responsible disclosure inquiries or if you're unsure about reporting, open a [GitHub Discussion](../../discussions) marked as private/confidential.
 
-Ask for a secure channel before sharing sensitive proof-of-concept details.
+## Security Considerations
 
-There is no guaranteed response or remediation deadline.
+### FFmpeg Integration
 
-## Historical OpenPGP key
+Honeymelon runs FFmpeg as an out-of-process command. This provides:
 
-The key below names Comet, Honeymelon's former identity.
+- **Process isolation**: FFmpeg runs in a separate process, limiting potential code execution impact
+- **LGPL compliance**: No static linking; FFmpeg can be updated independently
+- **Configurable path**: Users can point to their own FFmpeg installation
 
-Its current validity was not reverified for this policy update.
+However, be aware:
 
-Confirm the fingerprint directly with the maintainer before using it.
+- Ensure FFmpeg is from a trusted source (official builds or reputable package managers)
+- Keep FFmpeg updated to the latest security patches
+- Honeymelon does not validate FFmpeg output before processing
 
+### User-Supplied Input
+
+- **File paths**: Honeymelon properly escapes file paths when passing to FFmpeg
+- **Media metadata**: FFmpeg-generated metadata is displayed as-is; untrusted sources may contain harmful data
+- **FFmpeg arguments**: User-selected presets are designed to prevent arbitrary code execution
+
+### Platform Security
+
+Honeymelon is designed for **macOS 13+ on Apple Silicon only**:
+
+- Leverages macOS security features (code signing, sandboxing compatibility)
+- Does not support other platforms (no Windows/Linux ports)
+- Notarization available for distribution builds (see [BUILD.md](../BUILD.md))
+
+## Supported Versions
+
+We support security updates for:
+
+| Version | Status | End of Life |
+| ------- | ------ | ----------- |
+| 2.0.x   | Active | TBD         |
+
+Once the security policy is more established, this table will be updated to reflect long-term support timelines.
+
+## Security Updates
+
+- Security patches will be released as soon as practical after confirmation and fix
+- Critical vulnerabilities will trigger an urgent release
+- All security updates will be documented in [CHANGELOG.md](../CHANGELOG.md)
+- Users will be notified through GitHub releases and security advisories
+
+## Dependencies
+
+Honeymelon uses several third-party libraries and frameworks:
+
+- **Vue 3**: Frontend framework
+- **Tauri 2**: Desktop application framework
+- **Rust ecosystem**: Backend logic and FFmpeg integration
+
+We use automated dependency scanning (Dependabot) to identify and patch vulnerable dependencies. See [dependabot.yml](.github/dependabot.yml) for configuration.
+
+### Keeping Dependencies Updated
+
+To check for security vulnerabilities in your local environment:
+
+```bash
+# npm audit for Node.js dependencies
+npm audit
+
+# Cargo audit for Rust dependencies
+cd src-tauri && cargo audit
 ```
------BEGIN PGP PUBLIC KEY BLOCK-----
-Version: Keybase OpenPGP v1.0.0
-Comment: https://keybase.io/crypto
 
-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
-/qQIG9s6BvJUpg==
-=UzRc
------END PGP PUBLIC KEY BLOCK-----
-```
+## Security Best Practices for Users
+
+If you use Honeymelon:
+
+1. **Keep it updated**: Always use the latest version from the official repository
+2. **Trust your FFmpeg**: Use FFmpeg from official sources or reputable package managers
+3. **Verify file integrity**: Check file hashes if distributing builds
+4. **Report suspicious behavior**: If you notice unusual activity, report it as a security issue
+
+## Third-Party Code
+
+This project includes code and dependencies from third-party sources. Please see [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md) for a complete list of dependencies and their licenses.
+
+## License Compliance
+
+Honeymelon is free and open-source software licensed under GPL-3.0-or-later. See [LICENSE](../LICENSE) for full terms. FFmpeg is licensed under LGPL v2.1+ and runs out-of-process (process-separated, no linking).
+
+For information about contributing and licensing of contributions, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+---
+
+Thank you for helping keep Honeymelon secure.

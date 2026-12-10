@@ -1,77 +1,53 @@
 {
-  "name": "honeymelon-monorepo",
-  "version": "3.0.0-beta.2",
+  "name": "honeymelon",
+  "version": "2.0.0",
   "private": true,
-  "type": "module",
-  "packageManager": "npm@12.2.0",
-  "engines": {
-    "node": ">=24.22.0 <25",
-    "npm": ">=12.2.0 <13"
-  },
+  "description": "Honeymelon monorepo: Tauri desktop app, marketing website, docs, and shared packages",
+  "license": "GPL-3.0-or-later",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev",
-    "start": "npm run dev",
-    "lint": "npm run build:packages && eslint . && node scripts/check-boundaries.mjs",
-    "lint:fix": "npm run build:packages && prettier --write . && eslint . --fix && prettier --write . && node scripts/check-boundaries.mjs",
+    "dev": "turbo run dev --filter=@honeymelon/desktop --filter=@honeymelon/web",
+    "dev:desktop": "npm run dev --workspace=@honeymelon/desktop",
+    "dev:web": "npm run dev --workspace=@honeymelon/web",
+    "dev:docs": "npm run dev --workspace=@honeymelon/docs",
+    "build": "turbo run build",
+    "build:desktop": "npm run build --workspace=@honeymelon/desktop",
+    "build:web": "npm run build --workspace=@honeymelon/web",
+    "build:docs": "npm run build --workspace=@honeymelon/docs",
+    "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
-    "test:integration": "npm run test:integration -w @honeymelon/engine",
-    "test:e2e": "npm run test:desktop -w @honeymelon/e2e",
-    "build": "turbo run build",
-    "package": "turbo run package --filter=@honeymelon/desktop",
-    "make": "turbo run make --filter=@honeymelon/desktop",
-    "binaries": "node scripts/stage-binaries.mjs",
-    "postinstall": "node scripts/prepare-tools.mjs",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "verify:packaged": "node scripts/verify-packaged.mjs",
-    "test:packaged": "npm run verify:packaged && node scripts/test-packaged.mjs",
-    "ui:dev": "npm run gallery -w @honeymelon/ui",
-    "ui:build": "npm run gallery:build -w @honeymelon/ui",
-    "test:matrix": "turbo run test:matrix --filter=@honeymelon/e2e",
-    "test:ci": "node --test scripts/tests/*.test.mjs",
-    "dist:portable": "node scripts/portable.mjs",
-    "build:packages": "turbo run build --filter=./packages/*",
-    "build:browser": "turbo run build --filter=./packages/* --filter=./apps/* --filter=!@honeymelon/desktop",
-    "test:site": "turbo run test:site --filter=@honeymelon/e2e --",
-    "test:browser": "turbo run test:browser --filter=@honeymelon/e2e --",
-    "brand:assets": "node scripts/generate-brand-assets.mjs",
-    "brand:screenshots": "node scripts/capture-brand-screenshots.mjs",
-    "test:web": "turbo run test:web --filter=@honeymelon/e2e --"
+    "test:coverage": "turbo run test:coverage",
+    "clean": "turbo run clean",
+    "tauri:dev": "npm run tauri:dev --workspace=@honeymelon/desktop",
+    "tauri:build": "npm run tauri:build --workspace=@honeymelon/desktop",
+    "rust:check": "npm run rust:check --workspace=@honeymelon/desktop",
+    "rust:test": "npm run rust:test --workspace=@honeymelon/desktop",
+    "rust:fmt": "npm run rust:fmt --workspace=@honeymelon/desktop",
+    "rust:lint": "npm run rust:lint --workspace=@honeymelon/desktop",
+    "download-ffmpeg": "npm run download-ffmpeg --workspace=@honeymelon/desktop",
+    "generate-test-media": "npm run generate-test-media --workspace=@honeymelon/desktop",
+    "prepare": "husky",
+    "commitlint": "commitlint --edit",
+    "lint-staged": "lint-staged"
   },
   "devDependencies": {
-    "@electron/asar": "4.3.1",
-    "@eslint/js": "9.39.5",
-    "@types/node": "24.10.1",
-    "@vitest/coverage-v8": "5.0.5",
-    "eslint": "9.39.5",
-    "eslint-plugin-jsdoc": "65.3.8",
-    "eslint-plugin-jsx-a11y": "6.10.2",
-    "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-react-refresh": "0.5.7",
-    "fflate": "0.8.3",
-    "globals": "16.5.0",
-    "jsdom": "30.1.3",
-    "prettier": "3.8.2",
-    "turbo": "2.11.9",
-    "typescript": "6.0.3",
-    "typescript-eslint": "8.71.2",
-    "vitest": "5.0.5"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/Thavarshan/honeymelon.git"
-  },
-  "license": "MIT",
-  "allowScripts": {
-    "electron-winstaller": false,
-    "fsevents": false
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "turbo": "^2.11.14",
+    "typescript": "~5.9.3"
   },
   "overrides": {
-    "zod": "4.6.7"
-  }
+    "@conventional-changelog/git-client": "^2.5.1",
+    "@semantic-release/npm": "^13.1.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "packageManager": "npm@11.20.0"
 }

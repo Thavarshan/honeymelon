@@ -1,0 +1,15 @@
+{
+  "apps/desktop/**/*.{js,ts,vue,mjs,cjs}": [
+    "eslint --fix --config apps/desktop/eslint.config.js",
+    "prettier --write"
+  ],
+  "apps/desktop/**/*.{json,css,scss,md}": ["prettier --write"],
+  "apps/web/**/*.{js,ts,vue,mjs,cjs}": [
+    "eslint --fix --config apps/web/eslint.config.js",
+    "prettier --write --config apps/web/.prettierrc"
+  ],
+  "apps/web/**/*.{json,css,scss,md}": ["prettier --write --config apps/web/.prettierrc"],
+  "apps/docs/**/*.{ts,md,json,css}": ["prettier --write"],
+  "packages/ui/**/*.{js,ts,vue,mjs,cjs,json,css,md}": ["prettier --write"],
+  "apps/desktop/src-tauri/src/**/*.rs": ["bash -c 'cd apps/desktop && cargo fmt --all'"]
+}

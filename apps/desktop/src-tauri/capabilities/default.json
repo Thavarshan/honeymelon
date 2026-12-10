@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:window:allow-hide",
+    "core:window:allow-is-visible",
+    "core:window:allow-set-badge-count",
+    "core:window:allow-start-dragging",
+    "core:event:default",
+    "opener:default",
+    "notification:default",
+    "process:default",
+    "store:default",
+    "window-state:default",
+    "fs:default",
+    "fs:allow-appconfig-read-recursive",
+    "fs:allow-appconfig-write-recursive",
+    "fs:allow-appconfig-meta-recursive"
+  ]
+}
