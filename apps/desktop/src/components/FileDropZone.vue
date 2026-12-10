@@ -25,10 +25,10 @@
  * - Conditionally renders different UI states based on job activity
  */
 
+import { Button } from '@honeymelon/ui/button';
 import { Upload } from 'lucide-vue-next';
 import { useI18n } from 'vue-i18n';
 
-import { Button } from '@/components/ui/button';
 import type { MediaKind } from '@/lib/types';
 
 /**

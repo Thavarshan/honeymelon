@@ -31,7 +31,6 @@ web/
 │   │   │   ├── GitHubStarButton.vue
 │   │   │   ├── AnimatedSection.vue
 │   │   │   └── ContentSection.vue
-│   │   └── ui/                 # shadcn-vue primitives (Button, Sheet, etc.)
 │   ├── composables/
 │   │   └── useGitHubRepo.ts    # GitHub API: stars, releases, download URL
 │   ├── layouts/

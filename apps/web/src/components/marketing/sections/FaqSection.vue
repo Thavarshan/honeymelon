@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import AnimatedSection from '@/components/marketing/AnimatedSection.vue';
-import Accordion from '@/components/ui/accordion/Accordion.vue';
-import AccordionContent from '@/components/ui/accordion/AccordionContent.vue';
-import AccordionItem from '@/components/ui/accordion/AccordionItem.vue';
-import AccordionTrigger from '@/components/ui/accordion/AccordionTrigger.vue';
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from '@honeymelon/ui/accordion';
 
 const faqs = [
     {

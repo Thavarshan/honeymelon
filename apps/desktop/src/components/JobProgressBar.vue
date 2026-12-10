@@ -1,7 +1,7 @@
 <script setup lang="ts">
+import { Progress } from '@honeymelon/ui/progress';
 import { computed, watch } from 'vue';
 
-import { Progress } from '@/components/ui/progress';
 import type { JobState } from '@/lib/types';
 import { formatDuration } from '@/lib/utils';
 

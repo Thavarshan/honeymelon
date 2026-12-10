@@ -6,9 +6,10 @@
  * This component eliminates code duplication by providing a reusable
  * structure for the FileDropZone and JobQueue combination used in each tab.
  */
+import { TabsContent } from '@honeymelon/ui/tabs';
+
 import FileDropZone from '@/components/FileDropZone.vue';
 import JobQueue from '@/components/JobQueue.vue';
-import { TabsContent } from '@/components/ui/tabs';
 import type { MediaKindFilterResult, FilterableJob } from '@/composables/use-media-kind-filter';
 import type { MediaKind } from '@/lib/types';
 

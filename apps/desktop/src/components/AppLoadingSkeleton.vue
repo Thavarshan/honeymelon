@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@honeymelon/ui/skeleton';
+
 import WindowDragRegion from '@/components/WindowDragRegion.vue';
 </script>
 

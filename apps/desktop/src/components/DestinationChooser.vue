@@ -1,19 +1,19 @@
 <script setup lang="ts">
-import { invoke } from '@tauri-apps/api/core';
-import { FolderOpenDot, FolderOpen } from 'lucide-vue-next';
-import { storeToRefs } from 'pinia';
-import { ref, computed, type HTMLAttributes } from 'vue';
-import { useI18n } from 'vue-i18n';
-
-import { Button } from '@/components/ui/button';
+import { Button } from '@honeymelon/ui/button';
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+} from '@honeymelon/ui/dialog';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@honeymelon/ui/tooltip';
+import { invoke } from '@tauri-apps/api/core';
+import { FolderOpenDot, FolderOpen } from 'lucide-vue-next';
+import { storeToRefs } from 'pinia';
+import { ref, computed, type HTMLAttributes } from 'vue';
+import { useI18n } from 'vue-i18n';
+
 import { cn } from '@/lib/utils';
 import { usePrefsStore } from '@/stores/prefs';
 

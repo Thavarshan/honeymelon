@@ -1,4 +1,14 @@
 <script setup lang="ts">
+import { Badge } from '@honeymelon/ui/badge';
+import { Button } from '@honeymelon/ui/button';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from '@honeymelon/ui/context-menu';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@honeymelon/ui/tooltip';
 import { X, Play, Copy, FolderOpen, Monitor, Film, Trash2 } from 'lucide-vue-next';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -6,16 +16,6 @@ import { useI18n } from 'vue-i18n';
 import JobProgressBar from '@/components/JobProgressBar.vue';
 import JobStatusBadge from '@/components/JobStatusBadge.vue';
 import PresetSelector from '@/components/PresetSelector.vue';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import {
-  ContextMenu,
-  ContextMenuContent,
-  ContextMenuItem,
-  ContextMenuSeparator,
-  ContextMenuTrigger,
-} from '@/components/ui/context-menu';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import type { JobStatus } from '@/lib/job-lifecycle';
 import {
   getStatusConfig,

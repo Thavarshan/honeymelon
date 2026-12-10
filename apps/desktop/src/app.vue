@@ -43,6 +43,9 @@
  * - Coordinates between multiple child components for a cohesive user experience
  */
 
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@honeymelon/ui/dialog';
+import { Tabs, TabsList, TabsTrigger } from '@honeymelon/ui/tabs';
+import { VisuallyHidden } from '@honeymelon/ui/visually-hidden';
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 
@@ -52,9 +55,6 @@ import DestinationChooser from '@/components/DestinationChooser.vue';
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue';
 import MediaTabContent from '@/components/MediaTabContent.vue';
 import ThemeSwitcher from '@/components/ThemeSwitcher.vue';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { VisuallyHidden } from '@/components/ui/visually-hidden';
 import Window from '@/components/Window.vue';
 import { useAppOrchestration } from '@/composables/use-app-orchestration';
 import { useMediaKindFilter } from '@/composables/use-media-kind-filter';

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import GitHubStarButton from '@/components/marketing/GitHubStarButton.vue';
-import Button from '@/components/ui/button/Button.vue';
-import Separator from '@/components/ui/separator/Separator.vue';
+import { Button } from '@honeymelon/ui/button';
+import { Separator } from '@honeymelon/ui/separator';
 import {
     Sheet,
     SheetContent,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
-} from '@/components/ui/sheet';
+} from '@honeymelon/ui/sheet';
 import { ExternalLink, Menu } from 'lucide-vue-next';
 import { onMounted, onUnmounted, ref } from 'vue';
 

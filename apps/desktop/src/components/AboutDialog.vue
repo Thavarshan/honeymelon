@@ -1,11 +1,11 @@
 <script setup lang="ts">
+import { Badge } from '@honeymelon/ui/badge';
+import { Button } from '@honeymelon/ui/button';
 import { getVersion } from '@tauri-apps/api/app';
 import { ExternalLink } from 'lucide-vue-next';
 import { onMounted, ref } from 'vue';
 
 import appIcon from '@/assets/app-icon.png';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { openExternalUrl } from '@/lib/opener';
 import { isTauriRuntime } from '@/lib/runtime';
 

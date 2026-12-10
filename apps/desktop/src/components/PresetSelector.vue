@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@honeymelon/ui/badge';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from '@honeymelon/ui/select';
+import { computed } from 'vue';
+
 import type { Preset } from '@/lib/types';
 
 interface PresetSelectorProps {

@@ -115,7 +115,7 @@ Exposed commands:
   - `use-desktop-bridge.ts` — Drag/drop and menu event wiring
   - `use-job-orchestrator.ts` — Coordinates planner/runner clients
   - `orchestrator/` folder for `planner-client.ts`, `runner-client.ts`, and `event-subscriber.ts`
-- `components/ui/` — shadcn-vue UI components (auto-generated, edit carefully)
+- `packages/ui/src/components/ui/` — shared shadcn-vue UI components (auto-generated, edit carefully)
 
 ### Backend (`src-tauri/src/`)
 

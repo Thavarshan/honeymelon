@@ -100,7 +100,7 @@ Exposed commands:
   - `prefs.ts` — User preferences (FFmpeg path, output directory, defaults)
 - `composables/` — Vue composables:
   - `use-job-orchestrator.ts` — Orchestrates probe > plan > execute lifecycle
-- `components/ui/` — shadcn-vue UI components (auto-generated, edit carefully)
+- `packages/ui/src/components/ui/` — shared shadcn-vue UI components (auto-generated, edit carefully)
 
 ### Backend (`src-tauri/src/`)
 

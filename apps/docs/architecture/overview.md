@@ -196,8 +196,9 @@ honeymelon/
 │   └── components/               # Vue components
 │       ├── JobQueueItem.vue      # Individual job card
 │       ├── AboutDialog.vue       # About modal
-│       ├── PreferencesDialog.vue # Settings
-│       └── ui/                   # shadcn-vue components
+│       └── PreferencesDialog.vue # Settings
+│
+│   # Shared UI primitives live in packages/ui/src/components/ui
 │
 ├── src-tauri/                    # Rust backend
 │   ├── src/

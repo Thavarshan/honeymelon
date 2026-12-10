@@ -1,18 +1,18 @@
 <script setup lang="ts">
-import { Play, X, Trash2 } from 'lucide-vue-next';
-import { useI18n } from 'vue-i18n';
-
-import JobQueueItem from '@/components/JobQueueItem.vue';
-import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Button } from '@honeymelon/ui/button';
+import { ScrollArea } from '@honeymelon/ui/scroll-area';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+} from '@honeymelon/ui/select';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@honeymelon/ui/tooltip';
+import { Play, X, Trash2 } from 'lucide-vue-next';
+import { useI18n } from 'vue-i18n';
+
+import JobQueueItem from '@/components/JobQueueItem.vue';
 import type { JobState, Preset, ProbeSummary } from '@/lib/types';
 
 interface JobRecord {

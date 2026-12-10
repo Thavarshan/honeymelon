@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import ContentSection from '@/components/marketing/ContentSection.vue';
-import Separator from '@/components/ui/separator/Separator.vue';
+import { Separator } from '@honeymelon/ui/separator';
 </script>
 
 <template>

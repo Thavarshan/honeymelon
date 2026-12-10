@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { Earth } from 'lucide-vue-next';
-import { type HTMLAttributes } from 'vue';
-
-import { Button } from '@/components/ui/button';
+import { Button } from '@honeymelon/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from '@honeymelon/ui/dropdown-menu';
+import { Earth } from 'lucide-vue-next';
+import { type HTMLAttributes } from 'vue';
+
 import { useLanguagePreferences } from '@/composables/use-language-preferences';
 import { cn } from '@/lib/utils';
 

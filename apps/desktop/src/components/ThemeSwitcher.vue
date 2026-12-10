@@ -1,9 +1,9 @@
 <script setup lang="ts">
+import { Button } from '@honeymelon/ui/button';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@honeymelon/ui/tooltip';
 import { MoonStar, Sun, SunMoon } from 'lucide-vue-next';
 import { type HTMLAttributes, onMounted, computed } from 'vue';
 
-import { Button } from '@/components/ui/button';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useColourMode } from '@/composables/use-colour-mode';
 import { cn } from '@/lib/utils';
 

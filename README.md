@@ -17,7 +17,8 @@ desktop app intact while making framework-independent code reusable.
 │   ├── types/              # Shared domain types and contracts
 │   ├── utils/              # Shared generic utilities (cn, paths, formatting)
 │   ├── core/               # FFmpeg planning/domain logic (no UI runtime)
-│   └── api/                # Tauri IPC clients (no UI runtime)
+│   ├── api/                # Tauri IPC clients (no UI runtime)
+│   └── ui/                 # Shared Vue 3 components + design tokens
 ├── support/                # Independent support/issue-tracker repository
 ├── package.json            # Workspace root and shared scripts
 ├── turbo.json              # Task graph and cache configuration
@@ -120,7 +121,7 @@ Do not commit `.env` files or secrets.
 
 ## Shared packages and the React path
 
-The packages are deliberately framework-independent:
+Most packages are framework-independent:
 
 - `@honeymelon/types` contains only TypeScript contracts.
 - `@honeymelon/utils` contains generic helpers with no UI runtime.
@@ -129,20 +130,23 @@ The packages are deliberately framework-independent:
 - `@honeymelon/api` contains Tauri IPC clients (probe, execution, capabilities,
   file discovery, events).
 
-None of these packages import Vue or React. The current Vue app consumes them
-through workspace dependencies and thin re-export shims in
-`apps/desktop/src/lib` and `apps/desktop/src/services`, which keeps existing
-imports stable. When a React frontend is introduced, add it as
-`apps/desktop-react` (or similar) and consume the same packages; add
-`packages/ui-react` only when real shared React components exist. Vue-specific
-components and state remain in `apps/desktop`, and there is intentionally no
-placeholder UI package.
+`@honeymelon/ui` is the one Vue-specific package. It owns the shared
+shadcn-vue/reka-ui primitives (`Button`, `Badge`, `Dialog`, `Select`, and so on)
+plus the honey/amber design tokens in `packages/ui/src/styles/theme.css`. Both
+the desktop app and the marketing site consume the same components and theme, so
+visual changes happen once instead of once per app.
 
-There is also no `packages/config`: each app keeps its own framework-specific
+The framework-independent packages are consumed through workspace dependencies
+and thin re-export shims in `apps/desktop/src/lib` and
+`apps/desktop/src/services`, which keeps existing imports stable. When a React
+frontend is introduced, add it as `apps/desktop-react` (or similar) and consume
+the same framework-independent packages; add `packages/ui-react` only when real
+shared React components exist. Vue-specific state remains in each Vue app.
+
+There is no `packages/config`: each app keeps its own framework-specific
 Vite/TypeScript configuration, with shared compiler defaults in
-`tsconfig.base.json`. The desktop and web `Button`/`Badge`/`Separator`
-primitives differ visually and behaviorally, so extracting `packages/ui-vue`
-would change the shipped design rather than eliminate duplication.
+`tsconfig.base.json`. App-specific CSS (animations, typography plugin, base
+tweaks) stays local; only the shared tokens live in `packages/ui`.
 
 ## Desktop-specific documentation
 

@@ -3,8 +3,8 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 import AnimatedSection from '@/components/marketing/AnimatedSection.vue';
 import GitHubStarButton from '@/components/marketing/GitHubStarButton.vue';
 import ScreenshotFrame from '@/components/marketing/ScreenshotFrame.vue';
-import Button from '@/components/ui/button/Button.vue';
 import { useGitHubRepo } from '@/composables/useGitHubRepo';
+import { Button } from '@honeymelon/ui/button';
 import { ArrowRight, ChevronRight } from 'lucide-vue-next';
 
 const { formattedStars, formattedDownloads, stars, downloadCount } =

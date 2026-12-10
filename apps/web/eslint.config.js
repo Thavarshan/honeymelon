@@ -10,7 +10,7 @@ export default defineConfigWithVueTs(
     vue.configs['flat/essential'],
     vueTsConfigs.recommended,
     {
-        ignores: ['dist', 'node_modules', 'src/components/ui/*'],
+        ignores: ['dist', 'node_modules'],
     },
     {
         rules: {

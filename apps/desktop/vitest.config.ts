@@ -20,7 +20,6 @@ export default defineConfig({
       exclude: [
         'node_modules/',
         'src-tauri/',
-        'src/components/ui/**',
         '**/*.config.*',
         '**/types.ts',
         '**/*.d.ts',

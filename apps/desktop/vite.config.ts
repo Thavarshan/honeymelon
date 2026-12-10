@@ -40,10 +40,10 @@ export default defineConfig(async () => ({
         manualChunks: {
           'vue-vendor': ['vue', 'pinia'],
           'ui-components': [
-            '@/components/ui/button',
-            '@/components/ui/badge',
-            '@/components/ui/progress',
-            '@/components/ui/scroll-area',
+            '@honeymelon/ui/button',
+            '@honeymelon/ui/badge',
+            '@honeymelon/ui/progress',
+            '@honeymelon/ui/scroll-area',
           ],
         },
       },

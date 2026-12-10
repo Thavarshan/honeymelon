@@ -20,7 +20,7 @@ This is the marketing website for Honeymelon, a free and open source macOS media
 - Follow existing code conventions — check sibling files for structure and naming.
 - Use descriptive, self-documenting names for variables and functions.
 - Check for existing components in `src/components/` before creating new ones.
-- UI primitives live in `src/components/ui/` (shadcn-vue — do not edit directly).
+- UI primitives live in `packages/ui/src/components/ui/` (shared shadcn-vue components — do not edit directly).
 - Marketing components live in `src/components/marketing/`.
 - Page-level components live in `src/pages/`.
 - Composables live in `src/composables/` and follow the `use*` naming pattern.

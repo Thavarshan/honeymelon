@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import AnimatedSection from '@/components/marketing/AnimatedSection.vue';
 import GitHubStarButton from '@/components/marketing/GitHubStarButton.vue';
-import Button from '@/components/ui/button/Button.vue';
 import { trackEvent } from '@/lib/analytics';
+import { Button } from '@honeymelon/ui/button';
 import { ArrowRight, Check, ExternalLink } from 'lucide-vue-next';
 
 const highlights = [
