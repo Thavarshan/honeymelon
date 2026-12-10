@@ -70,3 +70,11 @@ trim_trailing_whitespace = false
 [*.env]
 indent_style = space
 indent_size = 2
+
+# Web app uses 4-space indentation for source files
+[apps/web/**]
+indent_size = 4
+
+# ...but its YAML/JSON stays at 2 spaces
+[apps/web/**/*.{yml,yaml,json,jsonc}]
+indent_size = 2

@@ -1,29 +1,31 @@
-# Dependencies
+# Dependencies & lockfiles
 node_modules
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+*.lock
 
 # Build outputs
 dist
+dist-ssr
 build
 .output
 .nuxt
 .vite
+coverage
+.turbo
 *.local
 
-# Tauri
-src-tauri/target
-src-tauri/Cargo.lock
+# Rust / Tauri
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/Cargo.lock
 
-# IDE
+# IDE / OS
 .vscode
 .idea
 *.swp
 *.swo
 *~
-
-# OS
 .DS_Store
 Thumbs.db
 
@@ -38,7 +40,9 @@ logs
 # Generated files
 *.min.js
 *.min.css
-coverage
+
+# Web UI primitives (managed separately)
+apps/web/src/components/ui/
 
 # License files (preserve formatting)
 LICENSE
